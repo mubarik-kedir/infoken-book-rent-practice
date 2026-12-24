@@ -1,0 +1,3 @@
+"""Rentals URL routes."""
+
+urlpatterns = []

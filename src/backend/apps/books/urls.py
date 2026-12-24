@@ -1,0 +1,3 @@
+"""Books URL routes."""
+
+urlpatterns = []

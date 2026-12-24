@@ -1,0 +1,3 @@
+"""Reports URL routes."""
+
+urlpatterns = []

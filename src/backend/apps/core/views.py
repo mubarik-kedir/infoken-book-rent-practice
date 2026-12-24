@@ -1,0 +1,14 @@
+"""Core API views."""
+
+from rest_framework.permissions import AllowAny
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+
+class HealthCheckView(APIView):
+    """Lightweight health check endpoint for smoke tests and uptime probes."""
+
+    permission_classes = (AllowAny,)
+
+    def get(self, request) -> Response:
+        return Response({"status": "ok"})
