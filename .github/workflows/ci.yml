@@ -1,0 +1,36 @@
+name: CI
+on:
+  push:
+  pull_request:
+    branches: [main]
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: bookrent
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://app:ci-only@localhost:5432/bookrent
+      SECRET_KEY: ci-only-not-a-real-secret
+      DEBUG: "True"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: pip install -r requirements.txt
+      - run: ruff check .
+      - run: pytest
+      - run: npm ci && npm run lint && npm run build
+        working-directory: src/frontend
+      - run: docker build -t bookrent .

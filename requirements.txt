@@ -1,0 +1,10 @@
+Django>=5.2,<5.3
+djangorestframework>=3.16,<4
+psycopg[binary]>=3.2,<4
+dj-database-url>=2,<4
+python-dotenv>=1,<2
+whitenoise>=6,<7
+gunicorn>=23,<27
+pytest>=8,<10
+pytest-django>=4.9,<5
+ruff>=0.8,<1

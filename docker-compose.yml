@@ -1,0 +1,9 @@
+# Optional: only if you use Docker for the database
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: bookrent
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-local-only}
+      POSTGRES_DB: bookrent
+    ports: ["5432:5432"]
