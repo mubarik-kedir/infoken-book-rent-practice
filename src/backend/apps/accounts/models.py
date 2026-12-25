@@ -63,3 +63,23 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     def __str__(self) -> str:
         return self.login_id
+
+
+class StudentProfile(models.Model):
+    """Additional profile fields for student accounts."""
+
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name="student_profile",
+    )
+    university_id = models.CharField(
+        max_length=100,
+        unique=True,
+        help_text="Unique university ID (slashes such as '/' are allowed).",
+    )
+    department = models.CharField(max_length=150, blank=True)
+    year = models.PositiveSmallIntegerField(null=True, blank=True)
+
+    def __str__(self) -> str:
+        return f"{self.university_id} ({self.user.login_id})"
