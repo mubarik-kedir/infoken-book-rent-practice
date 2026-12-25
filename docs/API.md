@@ -45,3 +45,16 @@ If `login_id` is omitted or blank, it defaults to `university_id`. Both allow `/
 | `POST` | `/api/staff` | `ADMIN` only | Create a `STAFF` user (`login_id`, `password`, `full_name`, optional `phone`, `email`). |
 
 Passwords are validated with Django's `AUTH_PASSWORD_VALIDATORS` and never returned in API responses.
+
+## Books, Categories & Copies
+
+| Method | Path | Permission | Description |
+|---|---|---|---|
+| `GET` | `/api/categories` | `IsAuthenticated` | List all categories. |
+| `POST` | `/api/categories` | `STAFF`, `ADMIN` | Create a category (case-insensitive unique `name`). |
+| `GET` | `/api/books` | `IsAuthenticated` | Paginated book search (`count`, `next`, `previous`, `results`). Query params: `search` (matches title, author, ISBN, category), `category` (category ID), `page`, `page_size` (default `10`, max `100`). Includes `available_copies` and `total_copies`. |
+| `POST` | `/api/books` | `STAFF`, `ADMIN` | Create a book (`title`, `category_id`, optional `isbn`, `publisher`, `publication_year`, `authors` list of names). |
+| `GET` | `/api/books/{id}` | `IsAuthenticated` | Book details with `authors`, `category`, `available_copies`, `total_copies`, and physical `copies`. |
+| `PATCH` | `/api/books/{id}` | `STAFF`, `ADMIN` | Edit book metadata and/or replace `authors` list. |
+| `POST` | `/api/books/{id}/copies` | `STAFF`, `ADMIN` | Add a physical copy with unique `copy_code` and `status` (`available`, `damaged`, or `lost`). Manually setting `rented` returns `400`. |
+| `PATCH` | `/api/copies/{id}` | `STAFF`, `ADMIN` | Update `copy_code` or `status`. Manually setting `rented` or changing status of an already-`rented` copy returns `400`. |

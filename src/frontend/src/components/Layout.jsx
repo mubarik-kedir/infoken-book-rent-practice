@@ -41,10 +41,21 @@ export default function Layout({ children }) {
               </>
             )}
 
-            {!loading && user && (user.role === "STAFF" || user.role === "ADMIN") && (
-              <NavLink to="/students" className="nav-link">
-                Manage students
+            {!loading && user && (
+              <NavLink to="/books" className="nav-link">
+                Books
               </NavLink>
+            )}
+
+            {!loading && user && (user.role === "STAFF" || user.role === "ADMIN") && (
+              <>
+                <NavLink to="/manage/books" className="nav-link">
+                  Manage books
+                </NavLink>
+                <NavLink to="/students" className="nav-link">
+                  Manage students
+                </NavLink>
+              </>
             )}
 
             {!loading && user && user.role === "ADMIN" && (

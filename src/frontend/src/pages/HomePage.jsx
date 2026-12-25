@@ -58,10 +58,18 @@ export default function HomePage() {
       </div>
 
       <div className="button-row">
+        <Link to="/books" className="btn btn-primary">
+          Search books
+        </Link>
         {(user.role === "STAFF" || user.role === "ADMIN") && (
-          <Link to="/students" className="btn btn-primary">
-            Manage students
-          </Link>
+          <>
+            <Link to="/manage/books" className="btn btn-secondary">
+              Manage books
+            </Link>
+            <Link to="/students" className="btn btn-secondary">
+              Manage students
+            </Link>
+          </>
         )}
         {user.role === "ADMIN" && (
           <Link to="/staff" className="btn btn-secondary">

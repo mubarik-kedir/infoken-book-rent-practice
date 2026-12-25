@@ -13,3 +13,8 @@
 | AU-08 | Student blocked from staff/admin APIs | Student calls `GET/POST /api/students`, `PATCH`, `activate`, `POST /api/staff` | `403` on all | `403` on all 5 endpoints (pytest) | PASS |
 | AU-09 | Admin creates staff; staff blocked | Admin `POST /api/staff`; staff `POST /api/staff` | `201` for admin, `403` for staff | `201` (`role=STAFF`) for admin, `403` for staff (pytest) | PASS |
 | AU-10 | Staff manages students | Staff adds, searches (including `/`), filters, edits, activates students | `201`/`200` with updated student data | All operations returned expected data (pytest) | PASS |
+| BK-01 | Duplicate copy code | `POST /api/books/{id}/copies` with existing `copy_code` | `400` field error | `400` `copy_code` error (pytest) | PASS |
+| BK-02 | Availability count | Book with `available`, `damaged`, `lost`, and `rented` copies | `available_copies` counts only `available` copies | Count matched `available` copies only (pytest) | PASS |
+| BK-03 | Block manual `rented` status | Staff creates/patches copy to `rented` or changes an already-`rented` copy | `400` status error | `400` `status` error in all 3 cases (pytest) | PASS |
+| BK-04 | Search & pagination | Student searches by title, author, ISBN, category and pages results | `200` unique paginated results | Unique paginated results returned (pytest) | PASS |
+| BK-05 | Student cannot edit books | Student calls `POST`/`PATCH` on categories, books, and copies | `403` on all | `403` on all 5 endpoints (pytest) | PASS |
