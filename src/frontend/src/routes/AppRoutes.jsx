@@ -8,7 +8,10 @@ import HomePage from "../pages/HomePage.jsx";
 import LoginPage from "../pages/LoginPage.jsx";
 import ManageBooksPage from "../pages/ManageBooksPage.jsx";
 import ManageStudentsPage from "../pages/ManageStudentsPage.jsx";
+import MyRentalsPage from "../pages/MyRentalsPage.jsx";
+import NewRentalPage from "../pages/NewRentalPage.jsx";
 import NotFoundPage from "../pages/NotFoundPage.jsx";
+import RateSettingsPage from "../pages/RateSettingsPage.jsx";
 import RegisterPage from "../pages/RegisterPage.jsx";
 import ProtectedRoute from "./ProtectedRoute.jsx";
 
@@ -40,6 +43,30 @@ export default function AppRoutes() {
           element={
             <ProtectedRoute allowedRoles={["STAFF", "ADMIN"]}>
               <ManageBooksPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/rentals/new"
+          element={
+            <ProtectedRoute allowedRoles={["STAFF", "ADMIN"]}>
+              <NewRentalPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/my/rentals"
+          element={
+            <ProtectedRoute>
+              <MyRentalsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/settings/rates"
+          element={
+            <ProtectedRoute allowedRoles={["ADMIN"]}>
+              <RateSettingsPage />
             </ProtectedRoute>
           }
         />

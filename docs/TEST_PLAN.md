@@ -18,3 +18,9 @@
 | BK-03 | Block manual `rented` status | Staff creates/patches copy to `rented` or changes an already-`rented` copy | `400` status error | `400` `status` error in all 3 cases (pytest) | PASS |
 | BK-04 | Search & pagination | Student searches by title, author, ISBN, category and pages results | `200` unique paginated results | Unique paginated results returned (pytest) | PASS |
 | BK-05 | Student cannot edit books | Student calls `POST`/`PATCH` on categories, books, and copies | `403` on all | `403` on all 5 endpoints (pytest) | PASS |
+| RN-01 | Default rate setting seeded | Read `RateSetting.objects.first()` after migration | `0.50`, `0.50`, `15`, `1`, `2` | Default row verified (pytest) | PASS |
+| RN-02 | Rate settings permissions | Student/staff call `POST /api/settings/rates`; admin calls `POST` | `403` for student/staff, `201` for admin | `403` for student/staff, `201` for admin (pytest) | PASS |
+| RN-03 | Borrow due date & rate snapshot | Staff issues available copy to active student | `201`, `due_date = borrow + loan_days`, copy marked `rented`, rates snapshotted | Exact due date, snapshot preserved after rate change, copy `rented` (pytest) | PASS |
+| RN-04 | Borrow refusals | Inactive student, unavailable copy, student at `max_active` | `400` on each refusal | `400` on all refusals (pytest) | PASS |
+| RN-05 | One active rental per copy constraint | Second active `Rental` for same copy via ORM | `IntegrityError` | `IntegrityError` raised by DB constraint (pytest) | PASS |
+| RN-06 | Student sees only own rentals | Students call `GET /api/my/rentals` and `GET/POST /api/rentals` | Only own rentals returned; `403` on `/api/rentals` | Only own rentals returned; `403` on `/api/rentals` (pytest) | PASS |

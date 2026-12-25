@@ -58,3 +58,13 @@ Passwords are validated with Django's `AUTH_PASSWORD_VALIDATORS` and never retur
 | `PATCH` | `/api/books/{id}` | `STAFF`, `ADMIN` | Edit book metadata and/or replace `authors` list. |
 | `POST` | `/api/books/{id}/copies` | `STAFF`, `ADMIN` | Add a physical copy with unique `copy_code` and `status` (`available`, `damaged`, or `lost`). Manually setting `rented` returns `400`. |
 | `PATCH` | `/api/copies/{id}` | `STAFF`, `ADMIN` | Update `copy_code` or `status`. Manually setting `rented` or changing status of an already-`rented` copy returns `400`. |
+
+## Rate Settings & Borrowing
+
+| Method | Path | Permission | Description |
+|---|---|---|---|
+| `GET` | `/api/settings/rates` | `STAFF`, `ADMIN` | Returns `{"current": ..., "history": [...]}` of rate settings. Seeded default: `0.50` ETB/day, `0.50` ETB/day late, `15` loan days, `1` extension, `2` max active rentals. |
+| `POST` | `/api/settings/rates` | `ADMIN` only | Creates a new `RateSetting` row (`daily_rate`, `late_rate`, `loan_days`, `max_extensions`, `max_active`, optional `effective_from`). Existing rentals keep their saved rate snapshots. |
+| `GET` | `/api/rentals` | `STAFF`, `ADMIN` | List rentals. Optional query params: `active` (`true`/`false`), `student_id`, `search`. |
+| `POST` | `/api/rentals` | `STAFF`, `ADMIN` | Issue a copy (`student_id`, `copy_id`) inside a locked transaction (`select_for_update`). Refuses inactive students, unavailable copies, and students at `max_active` (`400`). Sets copy status to `rented`, computes `due_date = borrow date + loan_days`, and snapshots `daily_rate` and `late_rate`. Enforced by DB partial unique constraint `unique_active_rental_per_copy`. |
+| `GET` | `/api/my/rentals` | `IsAuthenticated` | Returns only the currently logged-in user's rentals (with calculated `is_overdue`). |

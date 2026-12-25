@@ -61,8 +61,16 @@ export default function HomePage() {
         <Link to="/books" className="btn btn-primary">
           Search books
         </Link>
+        {user.role === "STUDENT" && (
+          <Link to="/my/rentals" className="btn btn-secondary">
+            My rentals
+          </Link>
+        )}
         {(user.role === "STAFF" || user.role === "ADMIN") && (
           <>
+            <Link to="/rentals/new" className="btn btn-secondary">
+              New rental
+            </Link>
             <Link to="/manage/books" className="btn btn-secondary">
               Manage books
             </Link>
@@ -72,9 +80,14 @@ export default function HomePage() {
           </>
         )}
         {user.role === "ADMIN" && (
-          <Link to="/staff" className="btn btn-secondary">
-            Add staff
-          </Link>
+          <>
+            <Link to="/settings/rates" className="btn btn-secondary">
+              Rate settings
+            </Link>
+            <Link to="/staff" className="btn btn-secondary">
+              Add staff
+            </Link>
+          </>
         )}
         <Link to="/change-password" className="btn btn-secondary">
           Change password
